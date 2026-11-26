@@ -1,6 +1,5 @@
 import torch
 import torch.nn
-import pandas as pd
 import torch.optim as optim
 import os
 
@@ -13,7 +12,7 @@ from plots.plot_utils import plot_accuracy_loss, plot_confusion_matrix
 
 BATCH_SIZE = 300
 NUM_EPOCHS = 25
-model_name = f'CovType_NN_{BATCH_SIZE}_{NUM_EPOCHS}'
+model_name = f'CovType_NN_{BATCH_SIZE}_{NUM_EPOCHS}_RAW'
 only_train = False
 train_losses, val_losses = [], []
 train_accs, val_accs= [], []
@@ -30,7 +29,7 @@ if __name__ == "__main__":
     optimizer = optim.Adam(model.parameters(), lr=0.001)
     criterion = torch.nn.CrossEntropyLoss()
 
-    full_data = CoverTypeDataset(file_path="/Users/jasonluo/Documents/Neural_Net_Stuff/NN1/data/transformed/transformed_data.csv")
+    full_data = CoverTypeDataset(file_path="/Users/jasonluo/Documents/Neural_Net_Stuff/NN1/data/raw/raw.csv")
     train_size = int(len(full_data) * 0.8)
     val_size = int(len(full_data) * 0.1)
     test_size = len(full_data) - (train_size + val_size)
