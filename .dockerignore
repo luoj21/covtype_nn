@@ -1,0 +1,26 @@
+# Specific files
+notes.txt
+
+# Git, specific extensions, and other docker ignore files
+.ipynb_checkpoints*/
+**/.DS_Store
+.gitignore
+.git
+.gitkeep
+**/*.pt
+**/*.pth
+**/*.png
+**/*.csv
+
+# Caches
+**/__pycache__/
+
+# Virtual environments
+venv/
+.venv/
+.env/
+env/
+**/venv/
+**/.venv/
+
+

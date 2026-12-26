@@ -6,9 +6,21 @@ A basic neural network used to predict forest covertypes from the [UCI Machine L
 
 To get started:
 - Do ```git clone https://github.com/luoj21/covtype_nn.git```
-- Create a virtual environment: ```python3 -m venv .venv```
-- Activate the environment```source .venv/bin/activate```
-- Install packages: ```pip install -r requirements.txt```
-- Run ```train.py``` to train/evaluate the model
+- Navigate to the ```Dockerfile``` and modify the ```WORKDIR``` to be your current working directory
+- Navigate to the ```params.json``` and modify the parameters as deemed fit
+- Build the docker image with
+```bash
+docker build -t cov-type-nn .
+```
+- Run the docker container:
+```bash
+docker run cov-type-nn
+```
+
+- To stop the docker container run:
+```bash
+docker stop cov-type-nn
+```
+
 
 -----
