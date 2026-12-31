@@ -25,25 +25,25 @@ docker container that is CPU-only.
 ```bash
 docker build -t cov-type-nn:version_number .
 ```
-- Run the docker container:
-```bash
-docker run -d cov-type-nn:version_number
-```
-or 
-```bash
-docker run --rm cov-type-nn:version_number
-```
-to delete the container after running it, otherwise, to stop the docker container, run:
-```bash
-docker stop cov-type-nn:version_number
-```
 
-To open an interactive shell inside the container, do
+## Running the Container:
+To run the Docker container, run
+```bash
+docker run -d -v /path/on/your/computer:/path/in/container cov-type-nn:version_number
+```
+to mount a volume that maps storage between the container and a local folder on your computer
+
+To analyze the interactive shell inside the container, run
 ```bash
 docker exec -it < container_id > /bin/bash
 ```
 
-Once you are done running the model, the docker image can be deleted with
+## Exiting:
+To leave a interactive Docker shell, type
+```bash
+exit
+```
+Otherwise, once you are done running the model, the docker image can be deleted with
 ```bash
 docker rmi cov-type-nn:version_number
 ```

@@ -4,9 +4,9 @@ notes.txt
 # Git, specific extensions, and other docker ignore files
 .ipynb_checkpoints*/
 **/.DS_Store
-.gitignore
-.git
-.gitkeep
+**/*.gitignore
+**/*.git
+**/*.gitkeep
 **/*.pt
 **/*.pth
 **/*.png
