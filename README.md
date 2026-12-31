@@ -27,7 +27,7 @@ docker build -t cov-type-nn:version_number .
 ```
 - Run the docker container:
 ```bash
-docker run cov-type-nn:version_number
+docker run -d cov-type-nn:version_number
 ```
 or 
 ```bash
@@ -36,6 +36,11 @@ docker run --rm cov-type-nn:version_number
 to delete the container after running it, otherwise, to stop the docker container, run:
 ```bash
 docker stop cov-type-nn:version_number
+```
+
+To open an interactive shell inside the container, do
+```bash
+docker exec -it < container_id > /bin/bash
 ```
 
 Once you are done running the model, the docker image can be deleted with
