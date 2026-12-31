@@ -5,7 +5,10 @@ from ucimlrepo import fetch_ucirepo
 
 def fetch_transform(data_path: str):
     """Extracts covertype data from 
-    UCI Machine Learning Repository"""
+    UCI Machine Learning Repository
+    
+    Inputs:
+        - data_path: Directory to store the data .csv file"""
 
     # fetch dataset 
     start_time = time.perf_counter()

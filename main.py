@@ -11,7 +11,7 @@ from torch.utils.data import DataLoader, random_split
 from nnet.data_gen import CoverTypeDataset
 from plots.plot_utils import plot_accuracy_loss, plot_confusion_matrix
 
-
+# Load params.json file
 with open("params.json", "r", encoding="utf-8") as f:
     params = json.load(f)
 
@@ -129,4 +129,6 @@ if __name__ == "__main__":
                 y_test.extend(labels.tolist())
 
         print(f"Testing Accuracy: {total_correct / len(test_loader.dataset)}")
-        plot_confusion_matrix(y_pred = y_preds, y_test = y_test, output_path=f'{os.getcwd()}/plots/{model_name}_CM.png')
+        plot_confusion_matrix(y_pred = y_preds, 
+                              y_test = y_test, 
+                              output_path=f'{os.getcwd()}/plots/{model_name}_CM.png')
