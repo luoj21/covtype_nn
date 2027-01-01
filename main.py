@@ -102,6 +102,7 @@ if __name__ == "__main__":
 
     # Create subfolder for that particular model
     os.makedirs(f"{os.getcwd()}/saved_models/{model_name}", exist_ok=True)
+    os.makedirs(f"{os.getcwd()}/plots/{model_name}", exist_ok=True)
     torch.save(model, f'{os.getcwd()}/saved_models/{model_name}/{model_name}.pt')
 
 
