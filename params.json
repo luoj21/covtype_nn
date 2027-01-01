@@ -1,5 +1,5 @@
 {
-    "data_path": "/Users/jasonluo/Documents/Neural_Net_Stuff/NN1/data/raw/raw.csv",
+    "data_path": "pathToData",
     "model_name": "DUMMY_MODEL",
     "only_train": false,
     "model_params": {
