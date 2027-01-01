@@ -29,11 +29,12 @@ docker build -t cov-type-nn:version_number .
 ## Running the Container:
 To run the Docker container, run
 ```bash
-docker run -d -v /path/on/your/computer:/path/in/container cov-type-nn:version_number
+docker run -d -v /../../covtype_nn:/../../covtype_nn cov-type-nn:version_number
 ```
-to mount a volume that maps storage between the container and a local folder on your computer
+to mount a volume that maps storage between the container and local working directory on your computer. The paths
+for the container and the working directory should be same
 
-To analyze the interactive shell inside the container, run
+Optionally, to analyze the interactive shell inside the container, run
 ```bash
 docker exec -it < container_id > /bin/bash
 ```
@@ -43,7 +44,7 @@ To leave a interactive Docker shell, type
 ```bash
 exit
 ```
-Otherwise, once you are done running the model, remove all docker containers, and delete the docker image can be deleted with
+Otherwise, once you are done running the model, remove all docker containers, and the docker image can be deleted with
 ```bash
 docker rmi cov-type-nn:version_number
 ```
