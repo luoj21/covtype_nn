@@ -43,7 +43,7 @@ To leave a interactive Docker shell, type
 ```bash
 exit
 ```
-Otherwise, once you are done running the model, the docker image can be deleted with
+Otherwise, once you are done running the model, remove all docker containers, and delete the docker image can be deleted with
 ```bash
 docker rmi cov-type-nn:version_number
 ```
