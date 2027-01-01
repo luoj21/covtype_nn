@@ -2,6 +2,7 @@ import torch
 import torch.nn
 import torch.optim as optim
 import os
+import json
 
 from tqdm import tqdm
 from extract.extract import fetch_transform
@@ -10,10 +11,20 @@ from torch.utils.data import DataLoader, random_split
 from nnet.data_gen import CoverTypeDataset
 from plots.plot_utils import plot_accuracy_loss, plot_confusion_matrix
 
-BATCH_SIZE = 300
-NUM_EPOCHS = 25
-model_name = f'CovType_NN_{BATCH_SIZE}_{NUM_EPOCHS}_RAW'
-only_train = False
+# Load params.json file
+with open("params.json", "r", encoding="utf-8") as f:
+    params = json.load(f)
+
+model_name = params['model_name']
+data_file = params['data_path']
+
+BATCH_SIZE = params['model_params']['batch_size']
+NUM_EPOCHS = params['model_params']['num_epochs']
+only_train = params['only_train']
+lr = params['model_params']['learning_rate']
+train_prop = params['model_params']['train_size']
+val_prop = params['model_params']['val_size']
+
 train_losses, val_losses = [], []
 train_accs, val_accs= [], []
 y_preds, y_test = [], []
@@ -26,12 +37,12 @@ if __name__ == "__main__":
 
     model = BasicNN(input_dim = X.shape[1], num_classes=7)
 
-    optimizer = optim.Adam(model.parameters(), lr=0.001)
+    optimizer = optim.Adam(model.parameters(), lr=lr)
     criterion = torch.nn.CrossEntropyLoss()
 
-    full_data = CoverTypeDataset(file_path="/Users/jasonluo/Documents/Neural_Net_Stuff/NN1/data/raw/raw.csv")
-    train_size = int(len(full_data) * 0.8)
-    val_size = int(len(full_data) * 0.1)
+    full_data = CoverTypeDataset(file_path=data_file)
+    train_size = int(len(full_data) * train_prop)
+    val_size = int(len(full_data) * val_prop)
     test_size = len(full_data) - (train_size + val_size)
 
     train_data, val_data, test_data = random_split(full_data, [train_size, val_size, test_size])
@@ -40,7 +51,7 @@ if __name__ == "__main__":
     val_loader = DataLoader(val_data, batch_size=BATCH_SIZE, shuffle=True)
     test_loader = DataLoader(test_data, batch_size=BATCH_SIZE, shuffle=True)
 
-
+    # Training loop
     for epoch in tqdm(range(NUM_EPOCHS), desc = "### Training ### ", leave = False):
         epochs.append(epoch)
         tqdm.write(f"Epoch {epoch + 1}/{NUM_EPOCHS}")
@@ -49,7 +60,7 @@ if __name__ == "__main__":
         total_correct = 0
 
         for features, labels in tqdm(train_loader):
-            optimizer.zero_grad() # clear gradients
+            optimizer.zero_grad()
 
             outputs = model(features)
             preds_values, preds_class = torch.max(outputs, 1)
@@ -60,8 +71,6 @@ if __name__ == "__main__":
             
             running_loss += loss.item() * features.size(0)
             total_correct += (preds_class == labels).sum().item()
-
-
             
         train_loss = running_loss / len(train_loader.dataset)
         train_losses.append(train_loss)
@@ -91,14 +100,18 @@ if __name__ == "__main__":
         print(f"Epoch: {(epoch+1)} / {NUM_EPOCHS}. Train acc: {train_acc}. Val acc: {val_acc}. Train loss: {train_loss}. Val loss: {val_loss}. LR: {optimizer.param_groups[0]['lr']} \n")
 
 
-     # Create subfolder for that particular model
+    # Create subfolder for that particular model
     os.makedirs(f"{os.getcwd()}/saved_models/{model_name}", exist_ok=True)
+    os.makedirs(f"{os.getcwd()}/plots/{model_name}", exist_ok=True)
     torch.save(model, f'{os.getcwd()}/saved_models/{model_name}/{model_name}.pt')
 
 
     plot_accuracy_loss(epochs=NUM_EPOCHS, training_loss=train_losses,val_loss=val_losses,
-                       training_acc=train_accs, val_acc=val_accs, output_path=f'{os.getcwd()}/plots/{model_name}_acc_loss.png')
+                       training_acc=train_accs, val_acc=val_accs, output_path=f'{os.getcwd()}/plots/{model_name}/acc_loss.png')
     
+    # Save parameters to model output folder
+    with open(f'{os.getcwd()}/saved_models/{model_name}/params.json', 'w', encoding='utf-8') as f:
+        json.dump(params, f, indent=4, ensure_ascii=False)
 
     # Evaluate model on test set
     if only_train is False:
@@ -117,5 +130,6 @@ if __name__ == "__main__":
                 y_test.extend(labels.tolist())
 
         print(f"Testing Accuracy: {total_correct / len(test_loader.dataset)}")
-
-        plot_confusion_matrix(y_pred = y_preds, y_test = y_test, output_path=f'{os.getcwd()}/plots/{model_name}_CM.png')
+        plot_confusion_matrix(y_pred = y_preds, 
+                              y_test = y_test, 
+                              output_path=f'{os.getcwd()}/plots/{model_name}/CM.png')

@@ -1,0 +1,12 @@
+{
+    "data_path": "/Users/jasonluo/Documents/Neural_Net_Stuff/NN1/data/raw/raw.csv",
+    "model_name": "DUMMY_MODEL",
+    "only_train": false,
+    "model_params": {
+        "batch_size": 300,
+        "num_epochs": 25,
+        "train_size": 0.8,
+        "val_size": 0.1,
+        "learning_rate": 0.001
+    }
+}

@@ -1,12 +1,17 @@
 import pandas as pd
 import torch
-from torch.utils.data import Dataset, DataLoader
+import os
+
+
+from torch.utils.data import Dataset
 
 class CoverTypeDataset(Dataset):
 
     def __init__(self, file_path: str):
-        self.dataframe = pd.read_csv(file_path)
+        if os.path.isfile(file_path) == False:
+            raise ImportError(f"Error loading {file_path}")
 
+        self.dataframe = pd.read_csv(file_path)
 
     def __len__(self):
         return len(self.dataframe)
