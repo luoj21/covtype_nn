@@ -106,7 +106,7 @@ if __name__ == "__main__":
 
 
     plot_accuracy_loss(epochs=NUM_EPOCHS, training_loss=train_losses,val_loss=val_losses,
-                       training_acc=train_accs, val_acc=val_accs, output_path=f'{os.getcwd()}/plots/{model_name}_acc_loss.png')
+                       training_acc=train_accs, val_acc=val_accs, output_path=f'{os.getcwd()}/plots/{model_name}/acc_loss.png')
     
     # Save parameters to model output folder
     with open(f'{os.getcwd()}/saved_models/{model_name}/params.json', 'w', encoding='utf-8') as f:
@@ -131,4 +131,4 @@ if __name__ == "__main__":
         print(f"Testing Accuracy: {total_correct / len(test_loader.dataset)}")
         plot_confusion_matrix(y_pred = y_preds, 
                               y_test = y_test, 
-                              output_path=f'{os.getcwd()}/plots/{model_name}_CM.png')
+                              output_path=f'{os.getcwd()}/plots/{model_name}/CM.png')
